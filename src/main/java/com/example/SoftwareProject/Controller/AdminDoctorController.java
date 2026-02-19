@@ -1,7 +1,12 @@
 package com.example.SoftwareProject.Controller;
 
+import com.example.SoftwareProject.Service.AdminDashboardService;
 import com.example.SoftwareProject.Service.DoctorService;
+import com.example.SoftwareProject.dto.DoctorProfileDTO;
+import com.example.SoftwareProject.dto.DoctorRegistrationDTO;
 import com.example.SoftwareProject.model.Doctor;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -9,18 +14,27 @@ import java.util.List;
 @RestController
 @RequestMapping("/admin/doctors")
 public class AdminDoctorController {
-
+    @Autowired
     private final DoctorService doctorService;
+    @Autowired
+    public AdminDashboardService adminService;
 
     public AdminDoctorController(DoctorService doctorService) {
         this.doctorService = doctorService;
     }
 
-    // Add Doctor
+//    @PostMapping
+//    public ResponseEntity<?> registerDoctor(@RequestBody DoctorRegistrationDTO request) {
+//        return ResponseEntity.ok(adminService.registerDoctor(request));
+//    }
     @PostMapping
-    public Doctor addDoctor(@RequestBody Doctor doctor) {
-        return doctorService.addDoctor(doctor);
+    public ResponseEntity<DoctorProfileDTO> registerDoctor(
+            @RequestBody DoctorRegistrationDTO request) {
+
+        return ResponseEntity.ok(adminService.registerDoctor(request));
     }
+
+
 
     // Get All Doctors
     @GetMapping

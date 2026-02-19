@@ -24,6 +24,10 @@ public class Doctor {
 
     private String phone;
 
+    @OneToOne
+    @JoinColumn(name = "user_id")
+    private User user;
+
     // Constructors
     public Doctor() {}
 

@@ -1,5 +1,6 @@
 package com.example.SoftwareProject.Service;
 
+import com.example.SoftwareProject.dto.DoctorProfileDTO;
 import com.example.SoftwareProject.dto.ItemRequest;
 import com.example.SoftwareProject.dto.PrescriptionRequest;
 import com.example.SoftwareProject.model.*;
@@ -29,8 +30,16 @@ public class DoctorService {
 
     // Add Doctor
     public Doctor addDoctor(Doctor doctor) {
+
+        // find user using email (assuming username = email)
+//        User user = userRepository.findByUsername(doctor.getEmail())
+//                .orElseThrow(() -> new RuntimeException("User not found"));
+//
+//        doctor.setUser(user);   // 🔥 VERY IMPORTANT
+
         return doctorRepository.save(doctor);
     }
+
 
     // Get All Doctors
     public List<Doctor> getAllDoctors() {
@@ -57,11 +66,24 @@ public class DoctorService {
         doctorRepository.deleteById(id);
     }
 
-    public User getProfile(String username) {
+//    public User getProfile(String username) {
+//
+//        return userRepository.findByUsername(username)
+//                .orElseThrow(() -> new RuntimeException("Doctor not found"));
+//    }
+    public DoctorProfileDTO getProfile(String username) {
 
-        return userRepository.findByUsername(username)
+        Doctor doctor = doctorRepository.findByUserUsername(username)
                 .orElseThrow(() -> new RuntimeException("Doctor not found"));
+
+        return new DoctorProfileDTO(
+                doctor.getName(),
+                doctor.getSpecialization(),
+                doctor.getEmail(),
+                doctor.getPhone()
+        );
     }
+
 
     public Prescription createPrescription(PrescriptionRequest request, String username) {
 
